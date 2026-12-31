@@ -96,6 +96,20 @@ export default function RootLayout({
     description: 'A health and fitness club in Ichalkaranji, Maharashtra, offering personal training, strength and conditioning, group workouts and fitness programs.',
     telephone: '+91-84211-09812',
     email: 'shivprasadsatpute8888@gmail.com',
+    openingHoursSpecification: [
+      {
+        '@type': 'OpeningHoursSpecification',
+        dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+        opens: '05:00',
+        closes: '12:00',
+      },
+      {
+        '@type': 'OpeningHoursSpecification',
+        dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+        opens: '17:00',
+        closes: '22:30',
+      },
+    ],
     address: {
       '@type': 'PostalAddress',
       addressLocality: 'Ichalkaranji',
