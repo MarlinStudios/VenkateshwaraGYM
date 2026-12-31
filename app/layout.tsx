@@ -10,11 +10,11 @@ const geistMono = Geist_Mono({ subsets: ['latin'], variable: '--font-geist-mono'
 export const metadata: Metadata = {
   metadataBase: new URL('https://gym-website-build-psi.vercel.app'),
   title: {
-    default: 'Venkateshwara Health & Fitness Club | Ichalkaranji',
-    template: '%s | Venkateshwara Fitness Club',
+    default: 'Venkateshwara Health & Fitness Club · Ichalkaranji',
+    template: '%s | Venkateshwara Health & Fitness Club · Ichalkaranji',
   },
   description: 'Build strength, confidence and a healthier you at Venkateshwara Health & Fitness Club in Ichalkaranji, Maharashtra. Explore personal training, group workouts, coaches and membership options.',
-  applicationName: 'Venkateshwara Health & Fitness Club',
+  applicationName: 'Venkateshwara Health & Fitness Club · Ichalkaranji',
   keywords: [
     'gym in Ichalkaranji',
     'fitness club Ichalkaranji',
@@ -30,8 +30,8 @@ export const metadata: Metadata = {
     type: 'website',
     locale: 'en_IN',
     url: '/',
-    siteName: 'Venkateshwara Health & Fitness Club',
-    title: 'Venkateshwara Health & Fitness Club | Ichalkaranji',
+    siteName: 'Venkateshwara Health & Fitness Club · Ichalkaranji',
+    title: 'Venkateshwara Health & Fitness Club · Ichalkaranji',
     description: 'Build strength, confidence and a healthier you with expert coaching, group workouts and a welcoming fitness community in Ichalkaranji.',
     images: [
       {
@@ -44,7 +44,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Venkateshwara Health & Fitness Club | Ichalkaranji',
+    title: 'Venkateshwara Health & Fitness Club · Ichalkaranji',
     description: 'Build strength, confidence and a healthier you with expert coaching and a welcoming fitness community in Ichalkaranji.',
     images: ['https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1200&h=630&q=85'],
   },
@@ -61,21 +61,17 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
-      {
-        url: '/icon-light-32x32.png',
-        media: '(prefers-color-scheme: light)',
-      },
-      {
-        url: '/icon-dark-32x32.png',
-        media: '(prefers-color-scheme: dark)',
-      },
-      {
-        url: '/icon.svg',
-        type: 'image/svg+xml',
-      },
+      { url: '/favicon.ico', sizes: '16x16 32x32 48x48' },
+      { url: '/icon-32x32.png', type: 'image/png', sizes: '32x32' },
+      { url: '/icon-48x48.png', type: 'image/png', sizes: '48x48' },
+      { url: '/icon-96x96.png', type: 'image/png', sizes: '96x96' },
+      { url: '/icon-192x192.png', type: 'image/png', sizes: '192x192' },
+      { url: '/icon-512x512.png', type: 'image/png', sizes: '512x512' },
     ],
-    apple: '/apple-icon.png',
+    shortcut: '/favicon.ico',
+    apple: [{ url: '/apple-icon.png', type: 'image/png', sizes: '180x180' }],
   },
+  manifest: '/manifest.webmanifest',
 }
 
 export const viewport: Viewport = {
@@ -90,32 +86,44 @@ export default function RootLayout({
 }>) {
   const structuredData = {
     '@context': 'https://schema.org',
-    '@type': 'HealthClub',
-    name: 'Venkateshwara Health & Fitness Club',
-    url: 'https://gym-website-build-psi.vercel.app/',
-    description: 'A health and fitness club in Ichalkaranji, Maharashtra, offering personal training, strength and conditioning, group workouts and fitness programs.',
-    telephone: '+91-84211-09812',
-    email: 'shivprasadsatpute8888@gmail.com',
-    openingHoursSpecification: [
+    '@graph': [
       {
-        '@type': 'OpeningHoursSpecification',
-        dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
-        opens: '05:00',
-        closes: '12:00',
+        '@type': 'WebSite',
+        name: 'Venkateshwara Health & Fitness Club · Ichalkaranji',
+        alternateName: 'Venkateshwara Health & Fitness Club',
+        url: 'https://gym-website-build-psi.vercel.app/',
       },
       {
-        '@type': 'OpeningHoursSpecification',
-        dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
-        opens: '17:00',
-        closes: '22:30',
+        '@type': 'HealthClub',
+        name: 'Venkateshwara Health & Fitness Club',
+        url: 'https://gym-website-build-psi.vercel.app/',
+        logo: 'https://gym-website-build-psi.vercel.app/icon-512x512.png',
+        image: 'https://gym-website-build-psi.vercel.app/icon-512x512.png',
+        description: 'A health and fitness club in Ichalkaranji, Maharashtra, offering personal training, strength and conditioning, group workouts and fitness programs.',
+        telephone: '+91-84211-09812',
+        email: 'shivprasadsatpute8888@gmail.com',
+        openingHoursSpecification: [
+          {
+            '@type': 'OpeningHoursSpecification',
+            dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+            opens: '05:00',
+            closes: '12:00',
+          },
+          {
+            '@type': 'OpeningHoursSpecification',
+            dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+            opens: '17:00',
+            closes: '22:30',
+          },
+        ],
+        address: {
+          '@type': 'PostalAddress',
+          addressLocality: 'Ichalkaranji',
+          addressRegion: 'Maharashtra',
+          addressCountry: 'IN',
+        },
       },
     ],
-    address: {
-      '@type': 'PostalAddress',
-      addressLocality: 'Ichalkaranji',
-      addressRegion: 'Maharashtra',
-      addressCountry: 'IN',
-    },
   }
   const structuredDataJson = JSON.stringify(structuredData).replace(/</g, '\\u003c')
 

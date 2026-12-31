@@ -10,7 +10,7 @@ import {
 import { cms } from "@/lib/cms";
 
 export const metadata: Metadata = {
-  title: "Club Life | Venkateshwara Health & Fitness Club",
+  title: "Club Life",
   description:
     "Explore the training floor, equipment and community at Venkateshwara Health & Fitness Club in Ichalkaranji, and see upcoming club events.",
   alternates: {
