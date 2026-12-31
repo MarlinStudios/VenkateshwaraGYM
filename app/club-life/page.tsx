@@ -25,7 +25,7 @@ export const metadata: Metadata = {
 };
 
 const whatsappUrl =
-  "https://wa.me/918390821930?text=Hi%2C%20I%27d%20like%20to%20know%20about%20upcoming%20events%20at%20Venkateshwara%20Health%20%26%20Fitness%20Club.";
+  "https://wa.me/918421109812?text=Hi%2C%20I%27d%20like%20to%20know%20about%20upcoming%20events%20at%20Venkateshwara%20Health%20%26%20Fitness%20Club.";
 
 function displayDate(value: string) {
   return new Intl.DateTimeFormat("en-IN", {
@@ -242,7 +242,7 @@ export default async function ClubLifePage() {
         <Link href="/#home">
           <ArrowLeft size={14} /> VENKATESHWARA HEALTH & FITNESS CLUB
         </Link>
-        <a href="tel:+918390821930">+91 83908 21930</a>
+        <a href="tel:+918421109812">+91 84211 09812</a>
         <span>ICHALKARANJI · MAHARASHTRA</span>
       </footer>
     </main>

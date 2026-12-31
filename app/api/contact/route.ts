@@ -1,7 +1,7 @@
 import { z } from 'zod'
 import nodemailer from 'nodemailer'
 
-const recipient = 'swapnildudhane1930@gmail.com'
+const recipient = 'shivprasadsatpute8888@gmail.com'
 
 const enquirySchema = z.object({
   name: z.string().trim().min(1).max(100),

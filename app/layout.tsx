@@ -94,7 +94,8 @@ export default function RootLayout({
     name: 'Venkateshwara Health & Fitness Club',
     url: 'https://gym-website-build-psi.vercel.app/',
     description: 'A health and fitness club in Ichalkaranji, Maharashtra, offering personal training, strength and conditioning, group workouts and fitness programs.',
-    telephone: '+91-83908-21930',
+    telephone: '+91-84211-09812',
+    email: 'shivprasadsatpute8888@gmail.com',
     address: {
       '@type': 'PostalAddress',
       addressLocality: 'Ichalkaranji',
