@@ -347,7 +347,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .club-life-header { position: absolute; }
 .club-life-nav { gap: clamp(18px, 3vw, 42px); }
 .club-life-hero { min-height: min(760px, 94svh); padding: 150px 9.5% 70px; position: relative; display: flex; align-items: center; overflow: hidden; }
-.club-life-hero-image { position: absolute; inset: 0; background-image: linear-gradient(90deg, rgba(12,13,13,.94) 0%, rgba(12,13,13,.76) 48%, rgba(12,13,13,.22) 100%), url('/assets/herosection.jpeg'); background-position: center, center 48%; background-size: cover; transform: scale(1.02); }
+.club-life-hero-image { position: absolute; inset: 0; background-image: linear-gradient(90deg, rgba(12,13,13,.94) 0%, rgba(12,13,13,.76) 48%, rgba(12,13,13,.22) 100%), url('/assets/herosection.jpeg.webp'); background-position: center, center 48%; background-size: cover; transform: scale(1.02); }
 .club-life-hero-copy { position: relative; z-index: 1; max-width: 660px; }
 .club-back-link { display: inline-flex; gap: 9px; align-items: center; margin: 0 0 48px; color: #c8c7c0; font: 700 9px 'Geist Mono', monospace; letter-spacing: .12em; }
 .club-back-link:hover { color: #ef7f19; }

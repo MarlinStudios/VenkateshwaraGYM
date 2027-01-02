@@ -35,7 +35,7 @@ type GalleryItem = {
 };
 
 const featuredLead: GalleryItem = {
-  src: "/gallery/first.jpeg",
+  src: "/gallery/first.jpeg.webp",
   category: "COMMUNITY",
   title: "Strength & Devotion",
   alt: "Lord Hanuman wall mural with Hanuman Chalisa lettering inside Venkateshwara Health & Fitness Club",
@@ -43,13 +43,13 @@ const featuredLead: GalleryItem = {
 
 const featuredSlogans: GalleryItem[] = [
   {
-    src: "/gallery/IMG_20270102_222441732.jpg.jpeg",
+    src: "/gallery/IMG_20270102_222441732.jpg.jpeg.webp",
     category: "MINDSET",
     title: "Fit Lifestyle — A Commitment",
     alt: "Wall slogan reading Fit Lifestyle, Not Just a Choice a Commitment",
   },
   {
-    src: "/gallery/IMG_20270102_223500896.jpg.jpeg",
+    src: "/gallery/IMG_20270102_223500896.jpg.jpeg.webp",
     category: "CARDIO",
     title: "Enjoy Your Life",
     alt: "Wall slogan reading Enjoy Your Life, Run the Heart, Burn the Fat",
@@ -58,13 +58,13 @@ const featuredSlogans: GalleryItem[] = [
 
 const floorPairOne: GalleryItem[] = [
   {
-    src: "/gallery/second.jpeg",
+    src: "/gallery/second.jpeg.webp",
     category: "EQUIPMENT",
     title: "Free Weights Floor",
     alt: "Dumbbell racks, curl bars and free weights training floor",
   },
   {
-    src: "/gallery/IMG_20270102_222810026.jpg.jpeg",
+    src: "/gallery/IMG_20270102_222810026.jpg.jpeg.webp",
     category: "STRENGTH",
     title: "Main Training Floor",
     alt: "Main gym floor with benches, racks and wall slogan Fitness is Not a Destination, It is a Way Of Life",
@@ -73,25 +73,25 @@ const floorPairOne: GalleryItem[] = [
 
 const portraitRowOne: GalleryItem[] = [
   {
-    src: "/gallery/IMG_20270102_223320149.jpg.jpeg",
+    src: "/gallery/IMG_20270102_223320149.jpg.jpeg.webp",
     category: "FUNCTIONAL",
     title: "LED Functional Corridor",
     alt: "Functional training corridor with red and white chevron ceiling lights",
   },
   {
-    src: "/gallery/IMG_20270102_223426678.jpg.jpeg",
+    src: "/gallery/IMG_20270102_223426678.jpg.jpeg.webp",
     category: "CARDIO",
     title: "Turf & Conditioning Lane",
     alt: "Green turf cardio lane with treadmill, spin bikes and ellipticals",
   },
   {
-    src: "/gallery/IMG_20270102_222521788.jpg.jpeg",
+    src: "/gallery/IMG_20270102_222521788.jpg.jpeg.webp",
     category: "EQUIPMENT",
     title: "Dumbbell Rack & Mirror",
     alt: "Full dumbbell rack lined along the mirror wall",
   },
   {
-    src: "/gallery/IMG_20270102_223038578.jpg.jpeg",
+    src: "/gallery/IMG_20270102_223038578.jpg.jpeg.webp",
     category: "TRAINING",
     title: "Upper Body Machine Zone",
     alt: "Strength training machines beneath geometric LED ceiling lighting",
@@ -100,13 +100,13 @@ const portraitRowOne: GalleryItem[] = [
 
 const floorPairTwo: GalleryItem[] = [
   {
-    src: "/gallery/IMG_20270102_222752334.jpg.jpeg",
+    src: "/gallery/IMG_20270102_222752334.jpg.jpeg.webp",
     category: "STUDIO",
     title: "Functional Studio",
     alt: "Red and black plate-loaded machines in the functional studio area",
   },
   {
-    src: "/gallery/IMG_20270102_222851898.jpg.jpeg",
+    src: "/gallery/IMG_20270102_222851898.jpg.jpeg.webp",
     category: "STRENGTH",
     title: "Plate-Loaded Machines",
     alt: "Row and lower-body plate-loaded machines on the training floor",
@@ -115,19 +115,19 @@ const floorPairTwo: GalleryItem[] = [
 
 const portraitRowTwo: GalleryItem[] = [
   {
-    src: "/gallery/IMG_20270102_222953260.jpg.jpeg",
+    src: "/gallery/IMG_20270102_222953260.jpg.jpeg.webp",
     category: "EQUIPMENT",
     title: "Cable & Lat Station",
     alt: "Lat pulldown and dual cable station along the blue club wall",
   },
   {
-    src: "/gallery/IMG_20270102_223235912.jpg.jpeg",
+    src: "/gallery/IMG_20270102_223235912.jpg.jpeg.webp",
     category: "CARDIO",
     title: "Curved Treadmill Line",
     alt: "Row of curved manual treadmills and elliptical machines",
   },
   {
-    src: "/gallery/IMG_20270102_223255299.jpg.jpeg",
+    src: "/gallery/IMG_20270102_223255299.jpg.jpeg.webp",
     category: "CONDITIONING",
     title: "Spin Bike Zone",
     alt: "Indoor cycling spin bikes in front of the mirrored wall",

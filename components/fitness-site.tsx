@@ -4,12 +4,12 @@ import { useEffect, useState, type FormEvent } from 'react'
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, Dumbbell, Menu, MoveUpRight, Phone, X } from 'lucide-react'
 
 const photos = {
-  hero: '/assets/herosection.jpeg',
-  location: '/assets/location.jpeg',
-  train1: '/assets/train1.jpeg',
-  train2: '/assets/train2.jpeg',
-  train3: '/assets/train3.jpeg',
-  train4: '/assets/train4.jpeg',
+  hero: '/assets/herosection.jpeg.webp',
+  location: '/assets/location.jpeg.webp',
+  train1: '/assets/train1.jpeg.webp',
+  train2: '/assets/train2.jpeg.webp',
+  train3: '/assets/train3.jpeg.webp',
+  train4: '/assets/train4.jpeg.webp',
   coach1: 'https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&fit=crop&w=900&q=85',
   coach2: 'https://images.unsplash.com/photo-1594381898411-846e7d193883?auto=format&fit=crop&w=900&q=85',
   coach3: 'https://images.unsplash.com/photo-1567013127542-490d757e51fc?auto=format&fit=crop&w=900&q=85',
