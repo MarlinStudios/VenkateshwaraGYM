@@ -333,7 +333,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 
 .ticker-group { display: flex; align-items: center; justify-content: space-around; gap: clamp(28px, 6vw, 90px); width: max-content; min-width: 100vw; padding-right: clamp(28px, 6vw, 90px); flex: none; }
 
-.cursor-halo { display: none; position: fixed; z-index: 20; top: 0; left: 0; width: 34px; height: 34px; pointer-events: none; border: 1px solid #ffffffa6; border-radius: 50%; opacity: 0; transition: width 180ms ease, height 180ms ease, opacity 180ms ease, border-color 180ms ease, background-color 180ms ease; will-change: transform; }
+.cursor-halo { display: none; position: fixed; z-index: 60; top: 0; left: 0; width: 34px; height: 34px; pointer-events: none; border: 1px solid #ffffffa6; border-radius: 50%; opacity: 0; transition: width 180ms ease, height 180ms ease, opacity 180ms ease, border-color 180ms ease, background-color 180ms ease; will-change: transform; }
 .cursor-halo span { position: absolute; width: 7px; height: 7px; left: 50%; top: 50%; transform: translate(-50%, -50%); border-radius: 50%; background: #fff; }
 @media (hover: hover) and (pointer: fine) {
   html.has-halo-cursor .cursor-halo { display: block; opacity: 1; }
@@ -347,7 +347,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .club-life-header { position: absolute; }
 .club-life-nav { gap: clamp(18px, 3vw, 42px); }
 .club-life-hero { min-height: min(760px, 94svh); padding: 150px 9.5% 70px; position: relative; display: flex; align-items: center; overflow: hidden; }
-.club-life-hero-image { position: absolute; inset: 0; background-image: linear-gradient(90deg, rgba(12,13,13,.94) 0%, rgba(12,13,13,.76) 48%, rgba(12,13,13,.22) 100%), url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1800&q=90'); background-position: center, center 48%; background-size: cover; transform: scale(1.02); }
+.club-life-hero-image { position: absolute; inset: 0; background-image: linear-gradient(90deg, rgba(12,13,13,.94) 0%, rgba(12,13,13,.76) 48%, rgba(12,13,13,.22) 100%), url('/assets/herosection.jpeg'); background-position: center, center 48%; background-size: cover; transform: scale(1.02); }
 .club-life-hero-copy { position: relative; z-index: 1; max-width: 660px; }
 .club-back-link { display: inline-flex; gap: 9px; align-items: center; margin: 0 0 48px; color: #c8c7c0; font: 700 9px 'Geist Mono', monospace; letter-spacing: .12em; }
 .club-back-link:hover { color: #ef7f19; }
@@ -359,16 +359,23 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .club-section-heading, .club-events-heading { display: flex; justify-content: space-between; align-items: end; gap: 9%; margin-bottom: 42px; }
 .club-section-heading h2, .club-events-heading h2, .club-visit-cta h2 { margin: 0; font-size: clamp(45px, 6.7vw, 82px); line-height: .9; letter-spacing: -.07em; }
 .club-section-heading > p, .club-events-heading > p { color: #aaa9a2; max-width: 350px; margin: 0 0 3px; line-height: 1.85; font-size: 12px; }
-.club-gallery-grid { display: grid; grid-template-columns: 1.1fr 1fr 1fr; grid-auto-rows: 260px; gap: 14px; }
-.club-gallery-card { position: relative; margin: 0; overflow: hidden; background: #191a18; }
-.club-gallery-card img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(55%); transition: transform 650ms cubic-bezier(.2,.7,.2,1), filter 450ms ease; }
-.club-gallery-card:hover img { transform: scale(1.04); filter: grayscale(0%); }
-.gallery-card-0 { grid-row: span 2; }
-.gallery-card-3 { grid-column: span 2; }
-.club-gallery-card::after { content: ''; position: absolute; inset: 35% 0 0; background: linear-gradient(transparent, #101110df); pointer-events: none; }
-.club-gallery-card figcaption { position: absolute; z-index: 1; left: 19px; right: 19px; bottom: 17px; display: flex; align-items: end; justify-content: space-between; gap: 12px; }
+.club-gallery-stack { display: flex; flex-direction: column; gap: 14px; }
+.gallery-featured-row { display: grid; grid-template-columns: 0.635fr 1fr; gap: 14px; align-items: stretch; }
+.gallery-featured-stack { display: flex; flex-direction: column; gap: 14px; }
+.gallery-pair-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+.gallery-portrait-four { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.gallery-portrait-three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.club-gallery-card { position: relative; margin: 0; overflow: hidden; background: #191a18; border: 1px solid #ffffff16; }
+.club-gallery-card img { width: 100%; height: 100%; object-fit: cover; display: block; filter: saturate(0.95) contrast(1.03); transition: transform 650ms cubic-bezier(.2,.7,.2,1), filter 450ms ease; }
+.club-gallery-card:hover img { transform: scale(1.035); filter: saturate(1.08) contrast(1.05); }
+.gallery-featured-lead { position: relative; height: 100%; min-height: 0; }
+.gallery-featured-lead img { position: absolute; inset: 0; object-position: center 40%; }
+.gallery-wide-card { aspect-ratio: 16 / 9; }
+.gallery-portrait-card { aspect-ratio: 3 / 4; }
+.club-gallery-card::after { content: ''; position: absolute; inset: 58% 0 0; background: linear-gradient(transparent, #101110e0); pointer-events: none; }
+.club-gallery-card figcaption { position: absolute; z-index: 1; left: 18px; right: 18px; bottom: 16px; display: flex; align-items: end; justify-content: space-between; gap: 12px; }
 .club-gallery-card figcaption span, .event-card-copy > span { color: #ef7f19; font: 700 8px 'Geist Mono', monospace; letter-spacing: .14em; }
-.club-gallery-card figcaption strong { color: #fff; font-size: 14px; letter-spacing: -.02em; text-align: right; }
+.club-gallery-card figcaption strong { color: #fff; font-size: 13px; letter-spacing: -.02em; text-align: right; }
 .club-empty-note { color: #aaa9a2; padding: 30px 0; }
 .club-events-section { background: #191a18; }
 .club-event-list { border-top: 1px solid #ffffff30; }
@@ -397,9 +404,11 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .club-life-hero { min-height: 680px; padding: 130px 7% 70px; }
   .club-gallery-section, .club-events-section { padding: 78px 7%; }
   .club-section-heading, .club-events-heading { flex-direction: column; align-items: flex-start; gap: 18px; }
-  .club-gallery-grid { grid-template-columns: 1fr 1fr; grid-auto-rows: 230px; }
-  .gallery-card-0 { grid-row: span 2; }
-  .gallery-card-3 { grid-column: auto; }
+  .gallery-featured-row { grid-template-columns: 1fr; }
+  .gallery-featured-lead { aspect-ratio: 3 / 4; height: auto; }
+  .gallery-featured-lead img { position: static; }
+  .gallery-portrait-four { grid-template-columns: repeat(2, 1fr); }
+  .gallery-portrait-three { grid-template-columns: repeat(3, 1fr); }
   .event-card { grid-template-columns: 120px 1fr 40px; gap: 18px; }
   .event-card > img { width: 120px; height: 90px; }
   .club-visit-cta { padding: 75px 7%; }
@@ -412,9 +421,12 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .club-back-link { margin-bottom: 42px; }
   .club-gallery-section, .club-events-section { padding: 65px 6%; }
   .club-section-heading h2, .club-events-heading h2, .club-visit-cta h2 { font-size: clamp(44px, 12vw, 62px); }
-  .club-gallery-grid { grid-template-columns: 1fr 1fr; grid-auto-rows: 180px; gap: 8px; }
-  .gallery-card-0 { grid-row: span 2; }
-  .club-gallery-card figcaption { left: 10px; right: 10px; bottom: 10px; align-items: flex-start; flex-direction: column; gap: 4px; }
+  .club-gallery-stack, .gallery-featured-row, .gallery-featured-stack, .gallery-pair-row, .gallery-portrait-four, .gallery-portrait-three { gap: 10px; }
+  .gallery-pair-row { grid-template-columns: 1fr; }
+  .gallery-portrait-four { grid-template-columns: repeat(2, 1fr); }
+  .gallery-portrait-three { grid-template-columns: 1fr; }
+  .gallery-portrait-three .gallery-portrait-card { aspect-ratio: 4 / 5; }
+  .club-gallery-card figcaption { left: 12px; right: 12px; bottom: 11px; align-items: flex-start; flex-direction: column; gap: 3px; }
   .club-gallery-card figcaption strong { font-size: 11px; text-align: left; }
   .event-card { grid-template-columns: 1fr 38px; gap: 11px; padding: 17px 0; }
   .event-card > img { grid-column: 1 / -1; width: 100%; height: 155px; }

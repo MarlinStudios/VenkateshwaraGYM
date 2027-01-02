@@ -27,6 +27,137 @@ export const metadata: Metadata = {
 const whatsappUrl =
   "https://wa.me/918421109812?text=Hi%2C%20I%27d%20like%20to%20know%20about%20upcoming%20events%20at%20Venkateshwara%20Health%20%26%20Fitness%20Club.";
 
+type GalleryItem = {
+  src: string;
+  title: string;
+  category: string;
+  alt: string;
+};
+
+const featuredLead: GalleryItem = {
+  src: "/gallery/first.jpeg",
+  category: "COMMUNITY",
+  title: "Strength & Devotion",
+  alt: "Lord Hanuman wall mural with Hanuman Chalisa lettering inside Venkateshwara Health & Fitness Club",
+};
+
+const featuredSlogans: GalleryItem[] = [
+  {
+    src: "/gallery/IMG_20270102_222441732.jpg.jpeg",
+    category: "MINDSET",
+    title: "Fit Lifestyle — A Commitment",
+    alt: "Wall slogan reading Fit Lifestyle, Not Just a Choice a Commitment",
+  },
+  {
+    src: "/gallery/IMG_20270102_223500896.jpg.jpeg",
+    category: "CARDIO",
+    title: "Enjoy Your Life",
+    alt: "Wall slogan reading Enjoy Your Life, Run the Heart, Burn the Fat",
+  },
+];
+
+const floorPairOne: GalleryItem[] = [
+  {
+    src: "/gallery/second.jpeg",
+    category: "EQUIPMENT",
+    title: "Free Weights Floor",
+    alt: "Dumbbell racks, curl bars and free weights training floor",
+  },
+  {
+    src: "/gallery/IMG_20270102_222810026.jpg.jpeg",
+    category: "STRENGTH",
+    title: "Main Training Floor",
+    alt: "Main gym floor with benches, racks and wall slogan Fitness is Not a Destination, It is a Way Of Life",
+  },
+];
+
+const portraitRowOne: GalleryItem[] = [
+  {
+    src: "/gallery/IMG_20270102_223320149.jpg.jpeg",
+    category: "FUNCTIONAL",
+    title: "LED Functional Corridor",
+    alt: "Functional training corridor with red and white chevron ceiling lights",
+  },
+  {
+    src: "/gallery/IMG_20270102_223426678.jpg.jpeg",
+    category: "CARDIO",
+    title: "Turf & Conditioning Lane",
+    alt: "Green turf cardio lane with treadmill, spin bikes and ellipticals",
+  },
+  {
+    src: "/gallery/IMG_20270102_222521788.jpg.jpeg",
+    category: "EQUIPMENT",
+    title: "Dumbbell Rack & Mirror",
+    alt: "Full dumbbell rack lined along the mirror wall",
+  },
+  {
+    src: "/gallery/IMG_20270102_223038578.jpg.jpeg",
+    category: "TRAINING",
+    title: "Upper Body Machine Zone",
+    alt: "Strength training machines beneath geometric LED ceiling lighting",
+  },
+];
+
+const floorPairTwo: GalleryItem[] = [
+  {
+    src: "/gallery/IMG_20270102_222752334.jpg.jpeg",
+    category: "STUDIO",
+    title: "Functional Studio",
+    alt: "Red and black plate-loaded machines in the functional studio area",
+  },
+  {
+    src: "/gallery/IMG_20270102_222851898.jpg.jpeg",
+    category: "STRENGTH",
+    title: "Plate-Loaded Machines",
+    alt: "Row and lower-body plate-loaded machines on the training floor",
+  },
+];
+
+const portraitRowTwo: GalleryItem[] = [
+  {
+    src: "/gallery/IMG_20270102_222953260.jpg.jpeg",
+    category: "EQUIPMENT",
+    title: "Cable & Lat Station",
+    alt: "Lat pulldown and dual cable station along the blue club wall",
+  },
+  {
+    src: "/gallery/IMG_20270102_223235912.jpg.jpeg",
+    category: "CARDIO",
+    title: "Curved Treadmill Line",
+    alt: "Row of curved manual treadmills and elliptical machines",
+  },
+  {
+    src: "/gallery/IMG_20270102_223255299.jpg.jpeg",
+    category: "CONDITIONING",
+    title: "Spin Bike Zone",
+    alt: "Indoor cycling spin bikes in front of the mirrored wall",
+  },
+];
+
+function GalleryCard({
+  item,
+  className = "",
+  eager = false,
+}: {
+  item: GalleryItem;
+  className?: string;
+  eager?: boolean;
+}) {
+  return (
+    <figure className={`club-gallery-card ${className}`.trim()}>
+      <img
+        src={item.src}
+        alt={item.alt}
+        loading={eager ? "eager" : "lazy"}
+      />
+      <figcaption>
+        <span>{item.category}</span>
+        <strong>{item.title}</strong>
+      </figcaption>
+    </figure>
+  );
+}
+
 function displayDate(value: string) {
   return new Intl.DateTimeFormat("en-IN", {
     day: "2-digit",
@@ -36,13 +167,7 @@ function displayDate(value: string) {
 }
 
 export default async function ClubLifePage() {
-  const [galleryEntries, eventEntries] = await Promise.all([
-    cms.getEntries("gallery"),
-    cms.getEntries("events"),
-  ]);
-  const gallery = galleryEntries
-    .filter((entry) => entry.data.status === "published")
-    .sort((a, b) => a.data.order - b.data.order);
+  const eventEntries = await cms.getEntries("events");
   const events = eventEntries
     .filter((entry) => entry.data.status === "published")
     .sort((a, b) => a.data.eventDate.localeCompare(b.data.eventDate));
@@ -120,35 +245,71 @@ export default async function ClubLifePage() {
             </h2>
           </div>
           <p>
-            Take a look around the gym floor, training zones and community.
-            These starter images are illustrative; swap them for your
-            club&apos;s own photos in the CMS gallery.
+            A real look inside Venkateshwara Health &amp; Fitness Club — from
+            our signature wall murals and slogans to the strength floor,
+            machines and cardio zones.
           </p>
         </div>
-        <div className="club-gallery-grid">
-          {gallery.map((photo, index) => (
-            <figure
-              className={`club-gallery-card gallery-card-${index % 6}`}
-              key={photo.slug}
-            >
-              <img
-                src={photo.data.image}
-                alt={photo.data.alt}
-                loading={index > 1 ? "lazy" : "eager"}
+
+        <div className="club-gallery-stack">
+          <div className="gallery-featured-row">
+            <GalleryCard
+              item={featuredLead}
+              className="gallery-featured-lead"
+              eager
+            />
+            <div className="gallery-featured-stack">
+              {featuredSlogans.map((item) => (
+                <GalleryCard
+                  key={item.src}
+                  item={item}
+                  className="gallery-wide-card"
+                  eager
+                />
+              ))}
+            </div>
+          </div>
+
+          <div className="gallery-pair-row">
+            {floorPairOne.map((item) => (
+              <GalleryCard
+                key={item.src}
+                item={item}
+                className="gallery-wide-card"
               />
-              <figcaption>
-                <span>{photo.data.category}</span>
-                <strong>{photo.title}</strong>
-              </figcaption>
-            </figure>
-          ))}
+            ))}
+          </div>
+
+          <div className="gallery-portrait-four">
+            {portraitRowOne.map((item) => (
+              <GalleryCard
+                key={item.src}
+                item={item}
+                className="gallery-portrait-card"
+              />
+            ))}
+          </div>
+
+          <div className="gallery-pair-row">
+            {floorPairTwo.map((item) => (
+              <GalleryCard
+                key={item.src}
+                item={item}
+                className="gallery-wide-card"
+              />
+            ))}
+          </div>
+
+          <div className="gallery-portrait-three">
+            {portraitRowTwo.map((item) => (
+              <GalleryCard
+                key={item.src}
+                item={item}
+                className="gallery-portrait-card"
+              />
+            ))}
+          </div>
         </div>
-        {gallery.length === 0 && (
-          <p className="club-empty-note">
-            The gallery is being updated. Check back soon for a look inside the
-            club.
-          </p>
-        )}
       </section>
 
       <section id="events" className="club-events-section">

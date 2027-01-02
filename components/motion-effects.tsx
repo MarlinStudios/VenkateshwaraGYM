@@ -60,6 +60,7 @@ export function MotionEffects() {
         } else {
           cursorX = targetX;
           cursorY = targetY;
+          cursor.style.transform = `translate3d(${cursorX}px, ${cursorY}px, 0) translate(-50%, -50%)`;
           lastFrameTime = 0;
           frame = 0;
         }
@@ -68,11 +69,12 @@ export function MotionEffects() {
       const moveCursor = (event: PointerEvent) => {
         if (event.pointerType !== "mouse") return;
         root.classList.add("has-halo-cursor");
-        targetX = event.clientX - 24;
-        targetY = event.clientY - 24;
+        targetX = event.clientX;
+        targetY = event.clientY;
         if (!cursorPositioned) {
           cursorX = targetX;
           cursorY = targetY;
+          cursor.style.transform = `translate3d(${cursorX}px, ${cursorY}px, 0) translate(-50%, -50%)`;
           cursorPositioned = true;
         }
         if (!frame) frame = requestAnimationFrame(followCursor);

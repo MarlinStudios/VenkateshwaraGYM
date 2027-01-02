@@ -4,7 +4,12 @@ import { useEffect, useState, type FormEvent } from 'react'
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, Dumbbell, Menu, MoveUpRight, Phone, X } from 'lucide-react'
 
 const photos = {
-  hero: 'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1800&q=90',
+  hero: '/assets/herosection.jpeg',
+  location: '/assets/location.jpeg',
+  train1: '/assets/train1.jpeg',
+  train2: '/assets/train2.jpeg',
+  train3: '/assets/train3.jpeg',
+  train4: '/assets/train4.jpeg',
   coach1: 'https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&fit=crop&w=900&q=85',
   coach2: 'https://images.unsplash.com/photo-1594381898411-846e7d193883?auto=format&fit=crop&w=900&q=85',
   coach3: 'https://images.unsplash.com/photo-1567013127542-490d757e51fc?auto=format&fit=crop&w=900&q=85',
@@ -15,10 +20,10 @@ const photos = {
 }
 
 const programs = [
-  { no: '01', title: 'PERSONAL TRAINING', text: 'One-on-one coaching built around your goals, schedule and starting point.', image: photos.training, tag: 'COACHING' },
-  { no: '02', title: 'STRENGTH & CONDITIONING', text: 'Build real-world strength with progressive, coach-led training.', image: photos.group, tag: 'STRENGTH' },
-  { no: '03', title: 'GROUP WORKOUTS', text: 'Train together, stay accountable and bring more energy to every session.', image: photos.recovery, tag: 'COMMUNITY' },
-  { no: '04', title: 'FITNESS FOR EVERY LEVEL', text: 'A welcoming plan for beginners, returners and experienced athletes.', image: photos.gym, tag: 'ALL LEVELS' },
+  { no: '01', title: 'PERSONAL TRAINING', text: 'One-on-one coaching built around your goals, schedule and starting point.', image: photos.train1, tag: 'COACHING' },
+  { no: '02', title: 'STRENGTH & CONDITIONING', text: 'Build real-world strength with progressive, coach-led training.', image: photos.train2, tag: 'STRENGTH' },
+  { no: '03', title: 'GROUP WORKOUTS', text: 'Train together, stay accountable and bring more energy to every session.', image: photos.train3, tag: 'COMMUNITY' },
+  { no: '04', title: 'FITNESS FOR EVERY LEVEL', text: 'A welcoming plan for beginners, returners and experienced athletes.', image: photos.train4, tag: 'ALL LEVELS' },
 ]
 
 type Coach = {
@@ -250,11 +255,11 @@ export function FitnessSite() {
 
       <section className="results-band"><div><Eyebrow>04 / PROGRESS, YOUR WAY</Eyebrow><h2>SMALL STEPS.<br /><em>REAL STRENGTH.</em></h2></div><div className="results-note"><p>Consistency beats perfection. Our coaches help you set goals that matter to you, celebrate each milestone and keep building.</p><a className="button button-dark" href="#contact">TALK TO A COACH <ArrowRight size={15} /></a></div></section>
 
-      <section className="quiet-section" style={{ backgroundImage: `linear-gradient(90deg, rgba(15,16,15,.92), rgba(15,16,15,.68) 47%, rgba(15,16,15,.18)), url('${photos.gym}')` }}><Eyebrow>05 / YOUR SPACE</Eyebrow><h2>A ROOM TO<br />FOCUS. <em>A TEAM<br />IN YOUR CORNER.</em></h2><p>Come as you are. Find your rhythm. Leave a little stronger.</p><a className="text-link" href="/club-life">TAKE A LOOK AROUND <ArrowUpRight size={14} /></a></section>
+      <section className="quiet-section" style={{ backgroundImage: `linear-gradient(90deg, rgba(15,16,15,.92), rgba(15,16,15,.68) 47%, rgba(15,16,15,.18)), url('${photos.hero}')` }}><Eyebrow>05 / YOUR SPACE</Eyebrow><h2>A ROOM TO<br />FOCUS. <em>A TEAM<br />IN YOUR CORNER.</em></h2><p>Come as you are. Find your rhythm. Leave a little stronger.</p><a className="text-link" href="/club-life">TAKE A LOOK AROUND <ArrowUpRight size={14} /></a></section>
 
       <section id="membership" className="section membership-section"><div className="section-top"><Eyebrow>06 / MEMBERSHIP &amp; FEES</Eyebrow><span className="section-index">TRANSPARENT PRICING</span></div><div className="section-heading"><h2>CHOOSE YOUR<br /><em>MEMBERSHIP PLAN.</em></h2><p>Flexible monthly, quarterly, half-yearly and annual plans for boys and girls.</p></div><div className="fees-grid">{feePlans.map((group) => <article className={group.featured ? 'fee-card featured' : 'fee-card'} key={group.name}><span className="tier-kicker">{group.kicker}</span><h3>{group.name}</h3><p className="fee-subtitle">{group.subtitle}</p><ul className="fee-list">{group.plans.map((plan) => <li className={plan.best ? 'fee-row best' : 'fee-row'} key={plan.duration}><span>{plan.duration}{plan.best && <em>BEST VALUE</em>}</span><strong>{plan.price}</strong></li>)}</ul><a className={group.featured ? 'button button-orange' : 'button button-outline'} href="#contact">ENQUIRE NOW <ArrowRight size={15} /></a></article>)}</div><p className="membership-footnote">Ask at the desk for Personal Training (P.T) and Zumba batch details.</p></section>
 
-      <section id="visit" className="visit-section"><div><Eyebrow>07 / FIND THE CLUB</Eyebrow><h2>YOUR LOCAL<br /><em>TRAINING FLOOR.</em></h2><p>Venkateshwara Health &amp; Fitness Club<br />Ichalkaranji, Maharashtra, India</p><div className="gym-hours"><span className="gym-hours-heading">GYM OPEN &amp; CLOSE TIME</span><div className="gym-hours-grid">{gymHours.map((slot) => <div className="gym-hours-row" key={slot.label}><span>{slot.label}</span><strong>{slot.time}</strong></div>)}</div></div><a className="inline-link" href="https://www.google.com/maps/search/?api=1&query=Venkateshwara+Health+Fitness+Club+Ichalkaranji" target="_blank" rel="noreferrer">GET DIRECTIONS <MoveUpRight size={15} /></a></div><div className="visit-image"><img src={photos.gym} alt="Training floor at a modern fitness club"/><span>ICHALKARANJI<br />MAHARASHTRA</span></div></section>
+      <section id="visit" className="visit-section"><div><Eyebrow>07 / FIND THE CLUB</Eyebrow><h2>YOUR LOCAL<br /><em>TRAINING FLOOR.</em></h2><p>Venkateshwara Health &amp; Fitness Club<br />Ichalkaranji, Maharashtra, India</p><div className="gym-hours"><span className="gym-hours-heading">GYM OPEN &amp; CLOSE TIME</span><div className="gym-hours-grid">{gymHours.map((slot) => <div className="gym-hours-row" key={slot.label}><span>{slot.label}</span><strong>{slot.time}</strong></div>)}</div></div><a className="inline-link" href="https://www.google.com/maps/search/?api=1&query=Venkateshwara+Health+Fitness+Club+Ichalkaranji" target="_blank" rel="noreferrer">GET DIRECTIONS <MoveUpRight size={15} /></a></div><div className="visit-image"><img src={photos.location} alt="Training floor at Venkateshwara Health & Fitness Club"/><span>ICHALKARANJI<br />MAHARASHTRA</span></div></section>
 
       <section id="contact" className="contact-section"><div className="contact-copy"><Eyebrow>08 / SAY HELLO</Eyebrow><h2>YOUR STRONGER<br />YEARS START <em>HERE.</em></h2><p>Tell us what you’re working towards. We’ll help you find a good first step.</p><a className="contact-direct" href="https://wa.me/918421109812?text=Hi%2C%20I%27d%20like%20to%20know%20more%20about%20Venkateshwara%20Health%20%26%20Fitness%20Club." target="_blank" rel="noreferrer"><span className="whatsapp-mark"><WhatsAppIcon /></span><span><small>PREFER A QUICK CHAT?</small><strong>MESSAGE US ON WHATSAPP</strong></span><ArrowUpRight size={18} /></a><div className="contact-email"><span>PHONE</span><a href="tel:+918421109812">+91 84211 09812</a></div><div className="contact-email"><span>EMAIL</span><a href="mailto:shivprasadsatpute8888@gmail.com">shivprasadsatpute8888@gmail.com</a></div><div className="contact-email"><span>TIMINGS</span><p className="contact-hours-inline">Morning: 5:00 AM – 12:00 PM<br />Evening: 5:00 PM – 10:30 PM</p></div></div>
         <form className="contact-form" onSubmit={handleContact}>
